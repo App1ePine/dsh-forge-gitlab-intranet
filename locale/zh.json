@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "内网 GitLab 变更请求",
+    "description": "在插件页配置自建 GitLab 主机与 HTTP/HTTPS 协议，在 DSH 中查看和评审合并请求。"
+  }
+}

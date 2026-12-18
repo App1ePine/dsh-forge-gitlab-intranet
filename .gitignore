@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+*.tgz
+*.log
+npm-debug.log*
+coverage/
+.env
+.env.*
+
+# Keep the runtime build in lib/ committed so GitHub installs work without a build step.
+!lib/

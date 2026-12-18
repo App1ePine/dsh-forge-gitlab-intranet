@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Intranet GitLab change requests",
+    "description": "Configure self-managed GitLab hosts and HTTP/HTTPS on the plugin page, then review merge requests in DSH."
+  }
+}

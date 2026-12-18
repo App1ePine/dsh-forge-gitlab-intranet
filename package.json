@@ -1,0 +1,91 @@
+{
+  "name": "dsh-forge-gitlab-intranet",
+  "description": "Configurable HTTP/HTTPS GitLab provider for DSH code review on self-managed GitLab",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.3"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "gitlab",
+    "forge",
+    "code-review",
+    "self-hosted"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  },
+  "files": [
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "lib/**/*.js",
+    "src",
+    "test",
+    "README.md",
+    "README.zh.md",
+    "NOTICE.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test test/*.test.mjs"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@deepseek-ai/cordis": "~4.2.1",
+    "@deepseek-ai/dsh-experimental-forge": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-error": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-http-proxy": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-subprocess": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-timeout": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-util-values": "0.3.0-rc.3",
+    "@deepseek-ai/schemastery": "~3.20.1",
+    "diff": "^9.0.0",
+    "execa": "^10.0.1",
+    "p-limit": "7.3.3",
+    "zod": "4.6.6"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-experimental-forge-session": "0.3.0-rc.3",
+    "@deepseek-ai/cordis-plugin-loader": "~1.2.1",
+    "@deepseek-ai/dsh-settings": "0.3.0-rc.3"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-experimental-forge-session": {
+      "optional": true
+    },
+    "@deepseek-ai/cordis-plugin-loader": {
+      "optional": true
+    },
+    "@deepseek-ai/dsh-settings": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@deepseek-ai/cordis-plugin-loader": "~1.2.1",
+    "@deepseek-ai/dsh-experimental-forge-session": "0.3.0-rc.3",
+    "@deepseek-ai/dsh-settings": "0.3.0-rc.3",
+    "@types/node": "26.6.12",
+    "typescript": "7.0.2"
+  }
+}

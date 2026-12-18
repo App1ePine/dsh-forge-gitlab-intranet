@@ -1,0 +1,9 @@
+# Replace the shipped GitLab provider with the configurable HTTP/HTTPS one.
+# No host is bundled here: add hosts and their protocols on this plugin's page
+# in Plugins (or set them in the profile's configuration).
+- id: forge-gitlab
+  name: '@deepseek-ai/dsh-forge-gitlab'
+  disabled: true
+- insert:
+    - id: forge-gitlab-intranet
+      name: dsh-forge-gitlab-intranet
