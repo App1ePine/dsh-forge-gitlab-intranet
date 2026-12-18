@@ -1,5 +1,6 @@
 node_modules/
 .DS_Store
+.openidea/
 *.tgz
 *.log
 npm-debug.log*

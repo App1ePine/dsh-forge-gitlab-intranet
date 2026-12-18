@@ -24,6 +24,12 @@
 3. 若未自动启用，在插件列表中启用 **dsh-forge-gitlab-intranet**。
 4. 进入该插件行的配置页，添加每个 GitLab 主机（如 `gitlab.example.com`、`gitlab.internal.example:8080`），也可以直接粘贴完整 URL（如 `http://gitlab.internal.example:8080`）。每个主机的协议可选择 `自动`、`HTTP` 或 `HTTPS`，点击保存即可。
 
+### 离线安装
+
+发布用 tarball 是自包含的：Host 运行时依赖全部打包进 `lib/index.js`，插件本身不声明运行时 npm 依赖。在能构建的机器上从 checkout 执行 `npm pack`，只把生成的 `dsh-forge-gitlab-intranet-<version>.tgz` 带到隔离网络。不要把源码目录直接打成普通压缩包：普通归档中的 `node_modules` 不会被 pnpm 当作已解析的依赖，安装时仍会联网访问 registry。
+
+在隔离网络的 DSH 中打开 **插件 > 添加插件**，选择该 `.tgz` 文件，启用插件，再按上面的说明在插件页配置 GitLab 主机即可。安装过程不需要访问 npm registry 或其他外网资源。
+
 本插件通过 bundle 补丁替换 DSH 内置的 `forge-gitlab`。DSH 升级或重启后 profile 中的 bundle 顺序可能改变；若插件页同时出现两个 GitLab Provider，或日志提示 `a provider for "gitlab" is already registered`，只需在插件页关闭一次内置的 **GitLab 变更请求**。该覆盖保存在 profile 中，之后重启仍有效。内置 Provider 的主机配置页不适用于本插件，请使用本插件自己的配置页。
 
 在宿主机上用 `glab` 登录每个实际使用的主机：

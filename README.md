@@ -24,6 +24,12 @@ Why this fork exists:
 3. Enable **dsh-forge-gitlab-intranet** if it is not enabled automatically.
 4. Open the plugin row's configuration page and add each GitLab host (for example `gitlab.example.com` or `gitlab.internal.example:8080`), or paste a full URL such as `http://gitlab.internal.example:8080`. You can choose `Auto`, `HTTP`, or `HTTPS` for each host and save the list.
 
+### Offline installation
+
+The release archive is self-contained: all Host runtime dependencies are bundled into `lib/index.js`, and the plugin declares no runtime npm dependencies. Create it with `npm pack` from a checkout and move only the resulting `dsh-forge-gitlab-intranet-<version>.tgz` to the isolated network. Do not create a plain archive of the source directory: a directory tar includes `node_modules`, which pnpm ignores when resolving declared dependencies, so installation then tries to reach the registry.
+
+In DSH on the isolated host, choose **Plugins > Add plugin**, select that `.tgz` file, enable the plugin, and configure its GitLab hosts as above. No registry or other internet access is required for installation.
+
 The plugin carries a patch that disables DSH's shipped `forge-gitlab` provider. DSH can reorder profile bundles after an upgrade or restart; if both GitLab providers appear active, or the log says `a provider for "gitlab" is already registered`, turn off the shipped **GitLab change requests** plugin once in **Plugins**. That profile-level override is persistent. The shipped provider's host-setting page does not apply to this fork; use this plugin's own configuration page.
 
 Sign in to each host with `glab` on the Host:
